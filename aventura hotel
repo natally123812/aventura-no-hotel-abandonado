@@ -1,0 +1,51 @@
+import time
+
+def jogo():
+    print("Você entrou em um hotel abandonado. A energia está pesada e tudo muito quieto.")
+    time.sleep(1)
+    print("Há duas portas: uma à esquerda e outra à direita.")
+    escolha = input("Você vai para a esquerda ou para a direita? (esquerda/direita) ").lower()
+
+    if escolha == "esquerda":
+        esquerda()
+    elif escolha == "direita":
+        direita()
+    else:
+        print("Escolha inválida. Tente novamente.")
+        jogo()
+
+def esquerda():
+    print("\nVocê entra em um quarto. Há um espelho quebrado.")
+    time.sleep(1)
+    escolha = input("Você quer olhar no espelho ou sair? (olhar/sair) ").lower()
+
+    if escolha == "olhar":
+        print("\nAo olhar no espelho, você vê algo atrás de você. A presença está perto!")
+        time.sleep(1)
+        print("Você corre de volta para a sala.")
+        jogo()
+    elif escolha == "sair":
+        print("\nVocê sai rapidamente e volta para sala.")
+        jogo()
+    else:
+        print("Escolha inválida. Tente novamente.")
+        esquerda()
+
+def direita():
+    print("\nVocê entra em um corredor escuro. Ao fundo, uma luz piscando te chama.")
+    time.sleep(1)
+    escolha = input("Você vai até a luz ou voltar? (ir/voltar) ").lower()
+
+    if escolha == "ir":
+        print("\nVocê chega perto da luz e encontra uma porta. Algo estranho aparece...")
+        time.sleep(1)
+        print("FIM.")
+    elif escolha == "voltar":
+        print("\nVocê volta para a sala e sente a pressão no ar aumentar.")
+        jogo()
+    else:
+        print("Escolha inválida. Tente novamente.")
+        direita()
+
+# Inicia o jogo
+jogo()
